@@ -1,6 +1,6 @@
 # lean-trials
 
-[English](README.md) | [日本語](README.ja.md) | 简体中文
+[English](README.md) | [日本語](README.ja.md) | 简体中文 | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
 
 这是一个智能体技能（agent skill）：在试验开始前定好何时停止，为每个进行中的试验给出一个明确判定，并记录出现什么情况时重新启动。它主要面向用 AI 做开发的人（模型训练、提示词和智能体实验），也适用于 A/B 测试和流程改进。
 

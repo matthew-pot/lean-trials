@@ -1,6 +1,6 @@
 # lean-trials
 
-[English](README.md) | 日本語 | [简体中文](README.zh-CN.md)
+[English](README.md) | 日本語 | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
 
 試行を始める前に「いつ止めるか」を決め、実行中の試行ごとに判定を1つ出し、「何が起きたら再開するか」を記録するエージェントスキルです。学習の実行、プロンプトやエージェントの実験など、AIで何かを作る人を主な対象にしています。A/Bテストや業務の改善にも使えます。
 

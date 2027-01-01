@@ -1,6 +1,6 @@
 # lean-trials
 
-English | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+English | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
 
 An agent skill that decides when to stop a trial before it starts, gives each running trial one verdict, and records when to reopen it. It is made for people who build with AI (training runs, prompt and agent experiments), and also works for A/B tests and process changes.
 

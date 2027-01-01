@@ -1,6 +1,6 @@
 {
   "name": "lean-trials",
-  "description": "Decide when to stop a trial before it starts, give each running trial one verdict, and record when to reopen it.",
+  "description": "Know when to stop an experiment. Set a stopping rule before you start, get a clear continue-or-stop answer as results come in, and note what would make it worth trying again.",
   "version": "0.1.1",
   "author": { "name": "matthew-pot", "url": "https://github.com/matthew-pot" },
   "repository": "https://github.com/matthew-pot/lean-trials",

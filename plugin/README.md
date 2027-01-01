@@ -1,6 +1,6 @@
 # lean-trials
 
-An agent skill that decides when to stop a trial before it starts, gives each running trial one verdict, and records when to reopen it.
+An agent skill that helps you know when to stop an experiment. You set a stopping rule before you start, get a clear continue-or-stop answer as results come in, and note what would make it worth trying again.
 
 Ask for it like this:
 

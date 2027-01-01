@@ -25,14 +25,14 @@
 /plugin install lean-trials@lean-trials
 ```
 
-也可以把 `skills/lean-trials` 複製到 `~/.claude/skills/`。這個資料夾遵循 [Agent Skills](https://agentskills.io) 格式，但尚未在 Claude Code 以外的工具中測試。
+也可以把 `plugin/skills/lean-trials` 複製到 `~/.claude/skills/`。這個資料夾遵循 [Agent Skills](https://agentskills.io) 格式，但尚未在 Claude Code 以外的工具中測試。
 
 ## 輔助腳本
 
-可選用，只需要 Python 3。它只讀取參數並輸出一行結果，不會修改檔案，也不會連線到網路。
+可選用，不包含在外掛中：技能本身會套用同樣的規則。需要核對判定，或想從自己的程式碼中呼叫時，可以使用它。只需要 Python 3。它只讀取參數並輸出一行結果，不會修改檔案，也不會連線到網路。
 
 ```bash
-python3 skills/lean-trials/scripts/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
+python3 tools/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
 # CONTINUE: flat for 1 of 2 rounds | best: round 1 (0.65)
 ```
 
@@ -43,9 +43,9 @@ python3 skills/lean-trials/scripts/verdict.py --scores 0.60,0.65,0.65 --min-gain
 | 測試 | 不使用 | 使用 |
 |---|---|---|
 | 計畫中寫明預期結果和停止條件 | 3 次中 0 次 | 3 次中 3 次 |
-| 對只有一輪沒有改善的試驗，每次給出相同判定 | 不一致（2 次暫停，1 次停止） | 一致，3 次中 3 次 |
-| 只有一張 GPU 時，讓新想法排隊等候空位 | 3 次中 0 次 | 3 次中 3 次 |
-| 依照給定規則判斷 8 個試驗，全部正確 | 8 次中 5 次 | 8 次中 8 次 |
+| 對只有一輪沒有改善的試驗，每次給出相同判定 | 不一致（2 次暫停，1 次停止） | 一致，5 次中 5 次 |
+| 只有一張 GPU 時，讓新想法排隊等候空位 | 3 次中 0 次 | 5 次中 5 次 |
+| 依照給定規則判斷 8 個試驗，全部正確 | 8 次中 5 次 | 5 次中 5 次 |
 | 遇到無關的請求時不啟動 | - | 5 個中 5 個 |
 
 即使不使用這個技能，模型也已經能做到：預留檢驗資料、不受已投入成本影響、提醒最佳結果可能有運氣成分，以及在明顯停滯時不建議繼續。在這些方面，這個技能的幫助不大。這些測試只說明回答遵循了方法，無法證明它會在實際專案中帶來更好的成果。

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "lean-trials",
-      "source": "./",
+      "source": "./plugin",
       "description": "Decide when to stop a trial before it starts, give each running trial one verdict, and record when to reopen it."
     }
   ]

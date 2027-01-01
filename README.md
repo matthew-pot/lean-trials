@@ -25,14 +25,14 @@ In Claude Code:
 /plugin install lean-trials@lean-trials
 ```
 
-Or copy `skills/lean-trials` into `~/.claude/skills/`. The folder follows the [Agent Skills](https://agentskills.io) format; other tools that read it have not been tested.
+Or copy `plugin/skills/lean-trials` into `~/.claude/skills/`. The folder follows the [Agent Skills](https://agentskills.io) format; other tools that read it have not been tested.
 
 ## The script
 
-Optional. It needs Python 3 and nothing else, and it only reads its arguments and prints one line.
+Optional, and not part of the plugin: the skill applies the same rule by itself. Use the script when you want to check a verdict or call it from your own code. It needs Python 3 and nothing else, and it only reads its arguments and prints one line.
 
 ```bash
-python3 skills/lean-trials/scripts/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
+python3 tools/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
 # CONTINUE: flat for 1 of 2 rounds | best: round 1 (0.65)
 ```
 
@@ -43,9 +43,9 @@ The same prompts were run with and without the skill, in an empty folder, on Cla
 | Test | Without | With |
 |---|---|---|
 | Plan states a predicted result and a stop rule | 0 of 3 | 3 of 3 |
-| A run that was flat once gets the same verdict every time | no (2 pause, 1 stop) | yes, 3 of 3 |
-| New ideas wait until a slot is free on one GPU | 0 of 3 | 3 of 3 |
-| Eight runs judged by the stated rule, all correct | 5 of 8 tries | 8 of 8 tries |
+| A run that was flat once gets the same verdict every time | no (2 pause, 1 stop) | yes, 5 of 5 |
+| New ideas wait until a slot is free on one GPU | 0 of 3 | 5 of 5 |
+| Eight runs judged by the stated rule, all correct | 5 of 8 tries | 5 of 5 tries |
 | Skill stays quiet on unrelated requests | - | 5 of 5 |
 
 Without the skill, the model already kept a hold-out set, ignored sunk cost, warned about lucky winners, and advised against continuing a plainly flat series. The skill adds little there. The tests show that answers follow the method. They do not show that the method leads to better results in real projects.

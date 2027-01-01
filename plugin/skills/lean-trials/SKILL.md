@@ -41,14 +41,19 @@ Take the first line that matches:
 
 "Flat" means not better than the **best round so far** by at least the smallest gain. Do not compare with the round just before: small gains add up, so with a smallest gain of 0.02, the series 0.50, 0.515, 0.53 is flat once and then improved. Count only the flat rounds at the end of the series. Keep the last round that counted as improved, not a later one that is better only by noise. Time already spent and who believes in the idea are not inputs.
 
-For long series or many trials, use the script, so that the same numbers always get the same verdict. For a few short series, the table is enough.
+The first score is the starting point. In the answer, number rounds the way the user does, and give the score with the number. If the user calls the first score round 1, or says that the fourth entry is round 4, then the first score is round 1 for every trial in that list. If they give no numbers, call the starting point round 0.
 
-```bash
-python3 /full/path/to/this/skill/scripts/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
-# CONTINUE: flat for 1 of 2 rounds | best: round 1 (0.65)
-```
+For a series of four or more scores, or for several trials, do not judge by eye. Walk through each series one round at a time and note the best round and the flat count after each one. The last line gives the verdict. Example, with a smallest gain of 0.02 and higher is better:
 
-Write one plain command per trial, with the full path and no `cd`, loop or variable: permission checks often block those. The first score is the starting point. Options: `--patience 2`, `--warmup 3`, `--max-rounds 8`, `--lower-is-better`. Write a failed round as `nan`. Without Python, apply the table by hand.
+| Round | Score | Gain over best | Best round | Flat count |
+|---|---|---|---|---|
+| 0 | 0.50 | - | 0 | 0 |
+| 1 | 0.56 | +0.06, counts | 1 | 0 |
+| 2 | 0.57 | +0.01, flat | 1 | 1 |
+| 3 | 0.59 | +0.03, counts | 3 | 0 |
+| 4 | 0.60 | +0.01, flat | 3 | 1 |
+
+Verdict: continue for one more round, keep round 3. Do this working for yourself; show only the verdicts unless the user asks for it.
 
 **How many at once:** at most 2 open trials on a shared resource. A trial that gets "continue" is open, even while it waits. New ideas go in a queue, in order, each with a card. About 1 trial in 5 should be chosen for what it can teach, not for its chance of winning.
 

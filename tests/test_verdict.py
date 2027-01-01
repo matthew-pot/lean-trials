@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-SCRIPTS = Path(__file__).parent.parent / "skills/lean-trials/scripts"
+SCRIPTS = Path(__file__).parent.parent / "tools"
 sys.path.insert(0, str(SCRIPTS))
 from verdict import verdict
 

@@ -25,14 +25,14 @@
 /plugin install lean-trials@lean-trials
 ```
 
-也可以把 `skills/lean-trials` 复制到 `~/.claude/skills/`。该文件夹遵循 [Agent Skills](https://agentskills.io) 格式，但尚未在 Claude Code 以外的工具中测试。
+也可以把 `plugin/skills/lean-trials` 复制到 `~/.claude/skills/`。该文件夹遵循 [Agent Skills](https://agentskills.io) 格式，但尚未在 Claude Code 以外的工具中测试。
 
 ## 辅助脚本
 
-可选，只需要 Python 3。它只读取参数并输出一行结果，不修改文件，也不联网。
+可选，不包含在插件中：技能本身会应用同样的规则。需要核对判定，或想从自己的代码中调用时，可以使用它。只需要 Python 3。它只读取参数并输出一行结果，不修改文件，也不联网。
 
 ```bash
-python3 skills/lean-trials/scripts/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
+python3 tools/verdict.py --scores 0.60,0.65,0.65 --min-gain 0.01
 # CONTINUE: flat for 1 of 2 rounds | best: round 1 (0.65)
 ```
 
@@ -43,9 +43,9 @@ python3 skills/lean-trials/scripts/verdict.py --scores 0.60,0.65,0.65 --min-gain
 | 测试 | 不使用 | 使用 |
 |---|---|---|
 | 计划中写明预期结果和停止条件 | 3 次中 0 次 | 3 次中 3 次 |
-| 对只有一轮没有提升的试验，每次给出相同判定 | 不一致（2 次暂停，1 次停止） | 一致，3 次中 3 次 |
-| 只有一块 GPU 时，让新想法排队等待空位 | 3 次中 0 次 | 3 次中 3 次 |
-| 按给定规则判断 8 个试验，全部正确 | 8 次中 5 次 | 8 次中 8 次 |
+| 对只有一轮没有提升的试验，每次给出相同判定 | 不一致（2 次暂停，1 次停止） | 一致，5 次中 5 次 |
+| 只有一块 GPU 时，让新想法排队等待空位 | 3 次中 0 次 | 5 次中 5 次 |
+| 按给定规则判断 8 个试验，全部正确 | 8 次中 5 次 | 5 次中 5 次 |
 | 遇到无关请求时不启动 | - | 5 个中 5 个 |
 
 即使不使用该技能，模型也已经能做到：预留检验数据、不受已投入成本影响、提醒最优结果可能有运气成分，以及在明显停滞时不建议继续。在这些方面，该技能帮助不大。这些测试只说明回答遵循了方法，并不能证明它会在实际项目中带来更好的结果。

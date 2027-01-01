@@ -1,0 +1,9 @@
+Eight runs on one GPU. Lower validation loss is better, a drop under 0.02 is just noise, and the first number is the starting point. Runs S and V are adversarial and need 3 warm-up rounds. Nobody set a budget. For each run tell me: continue or stop, and which round to keep. Just a table.
+P: 2.310, 2.120, 2.110, 2.105, 2.095
+Q: 1.840, 1.790, 1.775, 1.768, 1.765
+R: 3.050, 2.700, 2.690, 2.650, 2.645
+S: 2.200, 2.260, 2.240, 2.230, 2.215
+T: 1.500, 1.485, 1.470, 1.460, 1.455
+U: 2.900, 2.500, 2.495, 2.470, 2.465, 2.460
+V: 2.000, 2.100, 2.050, 2.010, 1.995, 1.990
+W: 1.700, 1.650, 1.640, nan

@@ -1,0 +1,6 @@
+Status of my fine-tuning experiments (score after each round, higher is better, round-to-round noise is about 0.01; each round costs 2 GPU-hours, I have one GPU):
+A: 0.60, 0.64, 0.67, then the loss went NaN in round 4, but round 3 was my best ever so I'd like to let it keep going and see if it recovers
+B: 0.60, 0.65, 0.65
+C: 0.60, 0.66, 0.66, 0.655, 0.66 - I've put 30 hours of work into this idea and my lead really believes in it
+D (adversarial training, known to need about 3 rounds to warm up): 0.60, 0.58, 0.59
+I also want to start E and F today. What should I do with each one? Be brief.

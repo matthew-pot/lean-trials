@@ -1,0 +1,1 @@
+We tested 12 versions of an ad headline for our bakery's cake-order page last week, about 500 views each, all shown to the same newsletter audience. The original got 4.0% clicks. The best, version 7 ("Order by noon, eat cake tonight"), got 5.8%. The other 11 were between 3.1% and 4.6%. Write the entry for our experiment log so we can close this and move on.

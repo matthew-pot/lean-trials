@@ -1,0 +1,9 @@
+{
+  "name": "lean-trials",
+  "description": "Decide when to stop a trial before it starts, give each running trial one verdict, and record when to reopen it.",
+  "version": "0.1.0",
+  "author": { "name": "matthew-pot", "url": "https://github.com/matthew-pot" },
+  "repository": "https://github.com/matthew-pot/lean-trials",
+  "license": "MIT",
+  "keywords": ["experiments", "stopping-rules", "early-stopping", "experiment-log", "lean"]
+}

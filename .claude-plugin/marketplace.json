@@ -1,0 +1,14 @@
+{
+  "name": "lean-trials",
+  "description": "Decide when to stop a trial before it starts, give each running trial one verdict, and record when to reopen it.",
+  "owner": {
+    "name": "matthew-pot"
+  },
+  "plugins": [
+    {
+      "name": "lean-trials",
+      "source": "./",
+      "description": "Decide when to stop a trial before it starts, give each running trial one verdict, and record when to reopen it."
+    }
+  ]
+}
